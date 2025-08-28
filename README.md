@@ -2,6 +2,11 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
 
+1. clone repository
+2. Npm Install
+3. Generate the `.env` based in `.env.template`
+4. Execute the command ```npm run set-envs```
+
 ## Development server
 
 To start a local development server, run:
