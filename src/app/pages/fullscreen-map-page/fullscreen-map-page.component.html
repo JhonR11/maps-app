@@ -1,21 +1,47 @@
-<div #map> </div>
 
-<section id="controls">
-    <h2 class="text-2xl font-bold text-black mb-2"
-    >Zoom
+<app-location-sidebar
+  [locations]="locations()"
+  [selectedLocation]="locationSelected()"
+  (selectLocation)="focusLocation($event)"
+></app-location-sidebar>
 
-        <small class="text-gray-500 font-normal">{{zoom()| number:'1.0-0'}}</small>
-    </h2>
-    <input type="range" min="1" max="19" [value]= "zoom()" class="range range-accent" (input)="zoom.set(+txtZoom.value)" #txtZoom/>
+<div class="relative w-full h-screen">
+  <div #map class="w-full h-full"></div>
+</div>
 
-    <h2 class="text-2xl font-bold text-black mb-2">Coordenadas</h2>
-    <pre class=" text-gray-500 font-normal">
-        {{
-            {
-                latitude:coordinates().lat | number: '1.4-4',
-                longitude: coordinates().lng | number: '1.4-4'
+  <button 
+  class="text-white bg-blue-600 px-4 py-2 rounded shadow hover:bg-blue-700"
+  (click)="openTour('https://tour.panoee.net/690a0e4677e77c832235e53e')"
+  
+>
+  Ver Tour 360
+</button>
 
-            } |json
-        }}
-    </pre>
-</section>
+<button
+  class="fixed bottom-6 left-1/2 transform -translate-x-1/2 cursor-pointer text-white bg-gray-800 hover:bg-gray-900 text-xl font-bold p-3 rounded-full shadow-lg transition-all z-40 animate-pulse-glow"
+  (click)="centerOnUser()"
+>
+  ¿Dónde estoy?
+</button>
+
+
+
+
+@if (modalOpen()) {
+    <app-modal
+    [location]="locationSelected()"
+    (close)="modalOpen.set(false)"
+    (onRoute)="traceRoute()"
+    [isLoading]="isLoading()"
+    ></app-modal>
+}
+
+@if (kuulaUrl()) {
+<app-kuula-modal 
+  [url]="kuulaUrl()" 
+  (close)="kuulaUrl.set(null)">
+</app-kuula-modal>
+
+
+}
+

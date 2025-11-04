@@ -19,41 +19,43 @@ export class HousesPageComponent {
 
 
   houses = signal<HouseProperty[]>([
+
+
     {
       id: uuid(),
-      name: 'Villa Serenidad',
+      name: 'Frutas y Verduras Johan E.',
       description:
-        'Un refugio tranquilo con vistas panorámicas al mar y jardines exuberantes.',
+        'Punto de venta de frutas y verduras frescas – Johan E.',
       price: 500_000,
-      lngLat: { lng: -0.861526, lat: 41.65649 },
-      tags: ['Villa', 'Mar', 'Jardines'],
+      lngLat: { lng: -73.24718490989358, lat: 10.465071215794754 },
+      tags: ['Frutas', 'Víveres'],
     },
     {
       id: uuid(),
-      name: 'Casa del Sol',
+      name: 'Café Puro Almendra Tropical La De La Bienvenida A Deposito J',
       description:
-        'Una casa luminosa y acogedora con amplias terrazas y piscina privada.',
+        'Café Puro Almendra Tropical – Aromas locales y ambiente acogedor.',
       price: 750_000,
-      lngLat: { lng: -0.862, lat: 41.657 },
-      tags: ['Casa', 'Sol', 'Terrazas'],
+      lngLat: { lng: -73.24793113347056, lat: 10.46565506980023 },
+      tags: ['Víveres'],
     },
     {
       id: uuid(),
-      name: 'Residencia Esmeralda',
+      name: 'Restaurante Mamicha',
       description:
         'Elegante propiedad con acabados de lujo y un diseño arquitectónico moderno.',
       price: 1_200_000,
-      lngLat: { lng: -0.863, lat: 41.658 },
-      tags: ['Casa', 'Esmeralda', 'Acabados'],
+      lngLat: { lng: -73.24780837026681, lat: 10.46542129904548 },
+      tags: ['Restaurante'],
     },
     {
       id: uuid(),
-      name: 'Hacienda del Lago',
+      name: 'Pvt Distraves',
       description:
-        'Encantadora hacienda con acceso directo al lago y un entorno natural impresionante.',
+        'Pvt Distraves – Distribuidor de productos cárnicos.',
       price: 950_000,
-      lngLat: { lng: -0.864, lat: 41.659 },
-      tags: ['Casa', 'Lago', 'Hacienda'],
+      lngLat: { lng: -73.24786481665986, lat:10.465323102830858  },
+      tags: ['Carnes'],
     },
   ]);
 }

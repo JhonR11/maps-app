@@ -7,7 +7,7 @@ export const routes: Routes = [
     {
         path: 'fullscreen',
         component: FullscreenMapPageComponent,
-        title: 'FullScreen Map'
+        title: 'Descubre valledupar'
     },
     {
         path:'markers',
@@ -20,9 +20,14 @@ export const routes: Routes = [
         title: 'Houses Map'
     },
     {
+        path:'dashboard',
+        loadChildren: ()=> import('./pages/dashboard/dashboard.routes')  
+    },
+    {
         path:'**',
         redirectTo:'fullscreen'
-    }
+    },
+
 
 
 ];

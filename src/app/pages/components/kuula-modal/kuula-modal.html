@@ -1,0 +1,22 @@
+<div 
+  class="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
+  [class.hidden]="!safeUrl"
+>
+  <div class="relative bg-black w-[90vw] h-[90vh] rounded-xl shadow-lg overflow-hidden">
+
+    <button 
+      class="absolute top-2 right-2 bg-white text-black rounded-full px-3 py-1 font-bold"
+      (click)="close.emit()"
+    >
+      X
+    </button>
+
+    <iframe
+      class="w-full h-full border-none"
+      [class.hidden]="!safeUrl"
+      [src]="safeUrl"
+      allow="xr; vr; accelerometer; gyroscope; autoplay"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>

@@ -19,7 +19,7 @@ export class MinimapComponent implements AfterViewInit{
 
   lngLat=input.required<{lng: number, lat: number}>()
   divElement = viewChild<ElementRef>('map');
-  zoom=input<number>(14)
+  zoom=input<number>(16)
 
 
   async ngAfterViewInit() {
